@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Profile Approved</title>
+  <style>
+    body { margin:0; padding:0; background:#f4f6f8; font-family: 'Segoe UI', Arial, sans-serif; }
+    .wrapper { max-width:600px; margin:40px auto; background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+    .header  { background:#2e7d32; padding:32px; text-align:center; }
+    .header h1 { margin:0; color:#fff; font-size:26px; }
+    .badge   { display:inline-block; background:#fff; color:#2e7d32; font-weight:700; font-size:18px; padding:8px 20px; border-radius:20px; margin-top:12px; }
+    .body    { padding:32px; color:#333; }
+    .info-box { background:#f1f8f1; border-left:4px solid #2e7d32; padding:16px 20px; border-radius:4px; margin:20px 0; }
+    .info-box p { margin:6px 0; font-size:14px; }
+    .label   { color:#888; font-size:12px; text-transform:uppercase; letter-spacing:1px; }
+    .cta     { display:inline-block; margin:24px 0; padding:14px 32px; background:#2e7d32; color:#fff; text-decoration:none; border-radius:6px; font-weight:600; font-size:16px; }
+    .footer  { background:#f4f6f8; padding:16px 32px; text-align:center; font-size:12px; color:#888; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <h1>DoctorFinder</h1>
+    <div class="badge">✓ Profile Approved</div>
+  </div>
+  <div class="body">
+    <h2>Congratulations, Dr. <span th:text="${name}">Name</span>!</h2>
+    <p>Your DoctorFinder profile is now <strong>live</strong>. Patients can find and book appointments with you right now.</p>
+    <div class="info-box">
+      <p><span class="label">Specialization</span><br/><strong th:text="${specialization}">Cardiology</strong></p>
+      <p><span class="label">Clinic</span><br/><strong th:text="${clinicName}">Clinic Name</strong>, <span th:text="${city}">City</span></p>
+      <p><span class="label">Consultation Fee</span><br/><strong>₹<span th:text="${consultationFee}">500</span></strong></p>
+    </div>
+    <a th:href="${dashboardUrl}" class="cta">Go to Your Dashboard</a>
+    <p style="color:#888; font-size:13px;">Keep your schedule and availability up to date so patients can book easily.</p>
+  </div>
+  <div class="footer">
+    &copy; 2025 DoctorFinder &nbsp;|&nbsp;
+    <a th:href="${frontendUrl}" style="color:#1a73e8;">doctorfinder.com</a>
+  </div>
+</div>
+</body>
+</html>

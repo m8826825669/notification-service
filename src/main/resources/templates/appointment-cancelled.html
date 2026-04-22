@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Appointment Cancelled</title>
+  <style>
+    body { margin:0; padding:0; background:#f4f6f8; font-family: 'Segoe UI', Arial, sans-serif; }
+    .wrapper { max-width:600px; margin:40px auto; background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+    .header  { background:#c62828; padding:32px; text-align:center; }
+    .header h1 { margin:0; color:#fff; font-size:26px; }
+    .body    { padding:32px; color:#333; }
+    .card    { background:#fff5f5; border:1px solid #ffcdd2; border-radius:8px; padding:20px; margin:20px 0; }
+    .card-row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #ffebee; font-size:14px; }
+    .card-row:last-child { border-bottom:none; }
+    .label   { color:#666; }
+    .refund-notice { background:#e8f5e9; border-left:4px solid #2e7d32; padding:12px 16px; border-radius:4px; font-size:13px; color:#2e7d32; margin:16px 0; }
+    .cta     { display:inline-block; margin:20px 0; padding:14px 32px; background:#1a73e8; color:#fff; text-decoration:none; border-radius:6px; font-weight:600; font-size:16px; }
+    .footer  { background:#f4f6f8; padding:16px 32px; text-align:center; font-size:12px; color:#888; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header"><h1>Appointment Cancelled</h1></div>
+  <div class="body">
+    <h2>Hi <span th:text="${patientName}">Patient</span>,</h2>
+    <p>Your appointment has been cancelled.</p>
+    <div class="card">
+      <div class="card-row"><span class="label">Doctor</span><span>Dr. <span th:text="${doctorName}">Name</span></span></div>
+      <div class="card-row"><span class="label">Date</span><span th:text="${appointmentDate}">01 Jan 2025</span></div>
+      <div class="card-row"><span class="label">Time</span><span th:text="${appointmentTime}">10:00 AM</span></div>
+      <div class="card-row"><span class="label">Cancelled By</span><span th:text="${cancelledBy}">PATIENT</span></div>
+      <div class="card-row"><span class="label">Reason</span><span th:text="${reason}">No reason provided</span></div>
+    </div>
+    <div class="refund-notice">
+      💚 If you had paid for this appointment, a <strong>full refund</strong> has been initiated and will reflect in 5–7 business days.
+    </div>
+    <a th:href="${bookUrl}" class="cta">Book Another Appointment</a>
+  </div>
+  <div class="footer">
+    &copy; 2025 DoctorFinder &nbsp;|&nbsp;
+    <a th:href="${frontendUrl}" style="color:#1a73e8;">doctorfinder.com</a>
+  </div>
+</div>
+</body>
+</html>

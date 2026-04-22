@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Appointment Confirmed</title>
+  <style>
+    body { margin:0; padding:0; background:#f4f6f8; font-family: 'Segoe UI', Arial, sans-serif; }
+    .wrapper { max-width:600px; margin:40px auto; background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+    .header  { background:#2e7d32; padding:32px; text-align:center; }
+    .header h1 { margin:0; color:#fff; font-size:26px; }
+    .check   { font-size:48px; margin:8px 0; }
+    .body    { padding:32px; color:#333; }
+    .card    { background:#f1f8f1; border:1px solid #c3e6cb; border-radius:8px; padding:20px; margin:20px 0; }
+    .card-row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #d4edda; font-size:14px; }
+    .card-row:last-child { border-bottom:none; }
+    .label   { color:#666; }
+    .payment-ref { font-size:12px; color:#888; word-break:break-all; }
+    .cta     { display:inline-block; margin:20px 0; padding:14px 32px; background:#2e7d32; color:#fff; text-decoration:none; border-radius:6px; font-weight:600; font-size:16px; }
+    .footer  { background:#f4f6f8; padding:16px 32px; text-align:center; font-size:12px; color:#888; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div class="check">✓</div>
+    <h1>Appointment Confirmed</h1>
+  </div>
+  <div class="body">
+    <h2>You're all set, <span th:text="${patientName}">Patient</span>!</h2>
+    <p>Your appointment is confirmed and payment has been received. See the details below.</p>
+    <div class="card">
+      <div class="card-row"><span class="label">Doctor</span><span>Dr. <span th:text="${doctorName}">Name</span></span></div>
+      <div class="card-row"><span class="label">Specialization</span><span th:text="${doctorSpecialization}">Cardiology</span></div>
+      <div class="card-row"><span class="label">Clinic</span><span th:text="${clinicName}">Clinic</span></div>
+      <div class="card-row"><span class="label">Date</span><span th:text="${appointmentDate}">01 Jan 2025</span></div>
+      <div class="card-row"><span class="label">Time</span><span th:text="${appointmentTime}">10:00 AM</span></div>
+      <div class="card-row"><span class="label">Amount Paid</span><span><strong>₹<span th:text="${amountPaid}">500</span></strong></span></div>
+    </div>
+    <p class="payment-ref">Payment ID: <span th:text="${razorpayPaymentId}">pay_xxx</span></p>
+    <a th:href="${appointmentsUrl}" class="cta">View My Appointments</a>
+    <p style="color:#888; font-size:13px;">Please arrive 10 minutes before your scheduled time. Carry a valid ID.</p>
+  </div>
+  <div class="footer">
+    &copy; 2025 DoctorFinder &nbsp;|&nbsp;
+    <a th:href="${frontendUrl}" style="color:#1a73e8;">doctorfinder.com</a>
+  </div>
+</div>
+</body>
+</html>

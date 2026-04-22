@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Refund Initiated</title>
+  <style>
+    body { margin:0; padding:0; background:#f4f6f8; font-family: 'Segoe UI', Arial, sans-serif; }
+    .wrapper { max-width:600px; margin:40px auto; background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+    .header  { background:#00695c; padding:32px; text-align:center; }
+    .header h1 { margin:0; color:#fff; font-size:26px; }
+    .body    { padding:32px; color:#333; }
+    .refund-card { background:#e0f2f1; border:1px solid #80cbc4; border-radius:8px; padding:24px; margin:20px 0; text-align:center; }
+    .amount  { font-size:36px; font-weight:700; color:#00695c; }
+    .currency { font-size:18px; vertical-align:super; }
+    .details { margin-top:16px; font-size:13px; color:#555; }
+    .details p { margin:4px 0; }
+    .timeline { background:#f5f5f5; border-radius:8px; padding:16px 20px; margin:16px 0; font-size:13px; color:#555; }
+    .footer  { background:#f4f6f8; padding:16px 32px; text-align:center; font-size:12px; color:#888; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header"><h1>Refund Initiated</h1></div>
+  <div class="body">
+    <h2>Hi <span th:text="${patientName}">Patient</span>,</h2>
+    <p>Your refund has been successfully initiated. Here are the details:</p>
+    <div class="refund-card">
+      <div class="amount">
+        <span class="currency" th:text="${currency == 'INR' ? '₹' : currency}">₹</span>
+        <span th:text="${amountInRupees}">500.00</span>
+      </div>
+      <div class="details">
+        <p><strong>Refund ID:</strong> <span th:text="${refundId}">rfnd_xxx</span></p>
+        <p><strong>Original Payment:</strong> <span th:text="${paymentId}">pay_xxx</span></p>
+      </div>
+    </div>
+    <div class="timeline">
+      🕐 <strong>Processing time:</strong> Refunds typically reflect in your account within <strong>5–7 business days</strong>, depending on your bank or card issuer.
+    </div>
+    <p style="color:#888; font-size:13px;">If you don't receive the refund within 7 business days, contact us at support@doctorfinder.com with your Refund ID.</p>
+  </div>
+  <div class="footer">
+    &copy; 2025 DoctorFinder &nbsp;|&nbsp;
+    <a th:href="${frontendUrl}" style="color:#1a73e8;">doctorfinder.com</a>
+  </div>
+</div>
+</body>
+</html>

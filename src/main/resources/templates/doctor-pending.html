@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Registration Under Review</title>
+  <style>
+    body { margin:0; padding:0; background:#f4f6f8; font-family: 'Segoe UI', Arial, sans-serif; }
+    .wrapper { max-width:600px; margin:40px auto; background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+    .header  { background:#f57c00; padding:32px; text-align:center; }
+    .header h1 { margin:0; color:#fff; font-size:26px; }
+    .body    { padding:32px; color:#333; }
+    .info-box { background:#fff8f0; border-left:4px solid #f57c00; padding:16px 20px; border-radius:4px; margin:20px 0; }
+    .info-box p { margin:6px 0; font-size:14px; }
+    .label   { color:#888; font-size:12px; text-transform:uppercase; letter-spacing:1px; }
+    .footer  { background:#f4f6f8; padding:16px 32px; text-align:center; font-size:12px; color:#888; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header"><h1>Registration Received</h1></div>
+  <div class="body">
+    <h2>Hi Dr. <span th:text="${name}">Name</span>,</h2>
+    <p>Thank you for registering on DoctorFinder. Your profile is currently under review by our admin team.</p>
+    <p>We typically complete verification within <strong>24–48 hours</strong>. You will receive an email once your profile is approved and live.</p>
+    <div class="info-box">
+      <p><span class="label">Specialization</span><br/><strong th:text="${specialization}">Cardiology</strong></p>
+      <p><span class="label">Clinic</span><br/><strong th:text="${clinicName}">Clinic Name</strong></p>
+      <p><span class="label">City</span><br/><strong th:text="${city}">City</strong></p>
+    </div>
+    <p style="color:#888; font-size:13px;">If you have questions, contact support at support@doctorfinder.com</p>
+  </div>
+  <div class="footer">
+    &copy; 2025 DoctorFinder &nbsp;|&nbsp;
+    <a th:href="${frontendUrl}" style="color:#1a73e8;">doctorfinder.com</a>
+  </div>
+</div>
+</body>
+</html>
